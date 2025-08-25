@@ -18,13 +18,22 @@
                     <img src="{{ Vite::asset('resources/images/logo.svg') }}" alt="Pixel Positions Logo" style="">
                 </a>
             </div>
-            <div class="space-x-6 font-bold">
-                <a href="#">Jobs</a>
-                <a href="#">Careers</a>
-                <a href="#">Salaries</a>
-                <a href="/companies">Companies</a>
-
-            </div>
+                <div class="space-x-6 font-bold">
+                    @php
+                        $navLinks = [
+                            ['url' => '/jobs', 'label' => 'Jobs', 'pattern' => 'jobs*'],
+                            ['url' => '/careers', 'label' => 'Careers', 'pattern' => 'careers*'],
+                            ['url' => '/salaries', 'label' => 'Salaries', 'pattern' => 'salaries*'],
+                            ['url' => '/companies', 'label' => 'Companies', 'pattern' => 'companies*'],
+                        ];
+                    @endphp
+                    @foreach ($navLinks as $link)
+                        <a href="{{ $link['url'] }}"
+                        class="{{ request()->is($link['pattern']) ? 'text-blue-800' : '' }} hover:text-blue-800 transition-colors duration-300">
+                            {{ $link['label'] }}
+                        </a>
+                    @endforeach
+                </div>
             @auth
             <div class="space-x-6 font-bold flex pr-16">
                 <a href="/jobs/create">Post a Job</a>
@@ -38,8 +47,18 @@
             @endauth
             @guest
             <div class="space-x-6 font-bold flex pr-16">
-                <a href="/login" >Log In</a>
-                <a href="/register" >Register</a>
+                @php
+                    $authLinks = [
+                        ['url' => '/login', 'label' => 'Log In', 'pattern' => 'login'],
+                        ['url' => '/register', 'label' => 'Register', 'pattern' => 'register'],
+                    ];
+                @endphp
+                @foreach ($authLinks as $link)
+                    <a href="{{ $link['url'] }}"
+                    class="{{ request()->is($link['pattern']) ? 'text-blue-800' : '' }} hover:text-blue-800 transition-colors duration-300">
+                        {{ $link['label'] }}
+                    </a>
+                @endforeach
             </div>
             @endguest
         </nav>
