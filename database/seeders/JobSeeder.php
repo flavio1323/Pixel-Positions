@@ -15,9 +15,9 @@ class JobSeeder extends Seeder
      */
     public function run(): void
     {
-        $tags = Tag::factory(5)->create();
+        $tags = Tag::factory(3)->create();
 
-        Job::factory(20)->hasAttached($tags)->create(new Sequence([
+        Job::factory(100)->hasAttached($tags)->create(new Sequence([
             'featured' => true,
             'schedule' => 'Full Time',
         ],  [

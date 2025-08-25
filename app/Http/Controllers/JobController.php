@@ -67,7 +67,7 @@ class JobController extends Controller
 
     public function featured()
     {
-        $featuredJobs = Job::where('featured', true)->latest()->get();
+        $featuredJobs = Job::where('featured', true)->latest()->paginate(5);
         return view('jobs.featured', compact('featuredJobs'));
     }
 }

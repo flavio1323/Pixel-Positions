@@ -13,7 +13,7 @@ class EmployerController extends Controller
      */
     public function index()
     {
-        $employers = Employer::latest()->get();
+        $employers = Employer::latest()->paginate(5);
 
         return view('companies.index', [
             'employers' => $employers,
